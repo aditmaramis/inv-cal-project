@@ -1,3 +1,7 @@
+import { calculateInvestmentResults } from '../util/investment';
+
 export default function Results({ input }) {
-    return <p>Results...</p>
+	const resultsData = calculateInvestmentResults(input);
+    console.log(resultsData);
+	return <p>Results...</p>;
 }
