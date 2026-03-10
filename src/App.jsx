@@ -11,20 +11,30 @@ function App() {
 		duration: 10,
 	});
 
-  function handleChange(inputIdentifier, newValue) {
-        setUserInput((prevUserInput) => {
-            return {
-                ...prevUserInput,
-                [inputIdentifier]: +newValue,
-            }
-        })
-    }
+	const inputIsValid = userInput.duration >= 1;
+
+	function handleChange(inputIdentifier, newValue) {
+		setUserInput((prevUserInput) => {
+			return {
+				...prevUserInput,
+				[inputIdentifier]: +newValue,
+			};
+		});
+	}
 
 	return (
 		<>
 			<Header />
-			<UserInput onChange={handleChange} userInput={userInput} />
-      <Results input={userInput} />
+			<UserInput
+				onChange={handleChange}
+				userInput={userInput}
+			/>
+			{!inputIsValid && (
+				<p className="center">
+					Please enter a valid duration (at least 1 year).
+				</p>
+			)}
+			{inputIsValid && <Results input={userInput} />}
 		</>
 	);
 }
